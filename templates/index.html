@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Task Manager - Enrollment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .button.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .button.secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .info-box ul {
+            color: #666;
+            margin-left: 20px;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+        }
+        
+        .users-list {
+            margin: 20px 0;
+        }
+        
+        .user-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Voice Task Manager</h1>
+        <p class="subtitle">Face Recognition Enrollment System</p>
+        
+        <div class="info-box">
+            <h3>📋 What This Does</h3>
+            <ul>
+                <li>Capture video of your face for recognition</li>
+                <li>Link your Google account for task management</li>
+                <li>Enable hands-free voice commands in your kitchen</li>
+            </ul>
+        </div>
+        
+        <a href="/enroll" class="button">
+            ➕ Enroll New User
+        </a>
+        
+        <button class="button secondary" onclick="loadEnrolledUsers()">
+            👥 View Enrolled Users
+        </button>
+        
+        <div id="usersList" class="users-list" style="display: none;">
+            <h3>Enrolled Users:</h3>
+            <div id="usersContent"></div>
+        </div>
+    </div>
+    
+    <script>
+        async function loadEnrolledUsers() {
+            const usersList = document.getElementById('usersList');
+            const usersContent = document.getElementById('usersContent');
+            
+            try {
+                const response = await fetch('/api/enrolled_users');
+                const data = await response.json();
+                
+                if (data.users.length === 0) {
+                    usersContent.innerHTML = '<p style="color: #666; margin-top: 10px;">No users enrolled yet</p>';
+                } else {
+                    usersContent.innerHTML = data.users.map(user => `
+                        <div class="user-item">
+                            <strong>${user.name}</strong><br>
+                            <small style="color: #666;">
+                                ${user.frames} frames captured
+                            </small>
+                        </div>
+                    `).join('');
+                }
+                
+                usersList.style.display = 'block';
+            } catch (error) {
+                alert('Error loading users: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment Complete - Voice Task Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        
+        h1 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .user-name {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        .info-item::before {
+            content: '✅';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .processing-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            color: #666;
+        }
+        
+        .processing-item::before {
+            content: '⏳';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .button {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .button.secondary {
+            background: #6c757d;
+        }
+        
+        .button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .note strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">🎉</div>
+        <h1>Enrollment Complete!</h1>
+        <div class="user-name">{{ user_name }}</div>
+        
+        <div class="info-box">
+            <h3>✅ Enrollment Summary:</h3>
+            <div class="info-item">Captured {{ frames_saved }} video frames</div>
+            <div class="info-item">Google account linked successfully</div>
+            <div class="info-item">Credentials saved securely</div>
+            {% if embeddings_generating %}
+            <div class="processing-item">Generating face embeddings (running in background)</div>
+            {% else %}
+            <div class="info-item">Face embeddings up to date</div>
+            {% endif %}
+        </div>
+        
+        {% if embeddings_generating %}
+        <div class="note">
+            <strong>⏳ Processing in Progress:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Face embeddings are being generated in the background</li>
+                <li>This may take 2-3 minutes to complete</li>
+                <li>You can enroll another user or check back later</li>
+                <li>System will be ready when processing completes</li>
+            </ul>
+        </div>
+        {% endif %}
+        
+        <div style="margin-top: 30px;">
+            <a href="/enroll" class="button">
+                ➕ Enroll Another User
+            </a>
+            
+            <a href="/" class="button secondary">
+                🏠 Back to Home
+            </a>
+        </div>
+    </div>
+</body>
+</html>

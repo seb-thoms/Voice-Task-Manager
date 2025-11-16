@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.jpg
+*.pkl
+*.onnx
+*.dlc
+.vscode/
+enrollment_data/
+models/
+config/
